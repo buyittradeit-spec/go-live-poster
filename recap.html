@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stream Recap · Go-Live Poster by BuyitStreams™</title><link rel="canonical" href="https://buyittradeit.com/poster/recap"><meta name="description" content="Free stream recap maker: jot down what happened and get a replay post, a YouTube/Rumble description and chapter timestamps in seconds.">
+<title>Stream Recap · Go-Live Poster by BuyitStreams™</title><link rel="canonical" href="https://buyittradeit.com/poster/recap"><meta name="description" content="Free stream recap maker: jot down what happened and get a replay post, a YouTube or Rumble description and chapter timestamps in seconds, in your browser.">
+<meta property="og:url" content="https://buyittradeit.com/poster/recap">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUYITTRADEIT">
+<meta property="og:title" content="Stream Recap · Go-Live Poster by BuyitStreams™">
+<meta property="og:description" content="Free stream recap maker: jot down what happened and get a replay post, a YouTube or Rumble description and chapter timestamps in seconds, in your browser.">
+<meta property="og:image" content="https://buyittradeit.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stream Recap · Go-Live Poster by BuyitStreams™">
+<meta name="twitter:description" content="Free stream recap maker: jot down what happened and get a replay post, a YouTube or Rumble description and chapter timestamps in seconds, in your browser.">
+<meta name="twitter:image" content="https://buyittradeit.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -341,5 +351,19 @@ NQ long chop -6</textarea>
   render();
 })();
 </script>
+<!-- Ko-fi support footer -->
+<style>
+  /* lets the footer sit on its own row on pages whose <body> is a flex container */
+  body{flex-wrap:wrap}
+  .kofi-support{flex:0 0 100%;text-align:center;margin:40px 0 20px;padding-top:20px;border-top:1px solid rgba(232,163,61,.25);border-top-color:color-mix(in srgb,var(--amber,var(--accent,#E8A33D)) 25%,transparent);font-family:var(--f-body,'IBM Plex Sans',system-ui,sans-serif)}
+  .kofi-support a{display:inline-block;background:var(--amber,var(--accent,#E8A33D));color:var(--amber-ink,#0A0C0E);padding:10px 22px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
+  .kofi-support p{font-size:13px;color:var(--amber,var(--accent,#E8A33D));opacity:.7;margin:8px 0 0}
+  /* overlay pages: keep it out of OBS captures */
+  body.obs .kofi-support,#panel.hide~.kofi-support{display:none}
+</style>
+<div class="kofi-support">
+  <a href="https://ko-fi.com/J4V128ZBWE" target="_blank" rel="noopener">☕ Support me on Ko-fi</a>
+  <p>Tips help keep these tools free.</p>
+</div>
 </body>
 </html>
