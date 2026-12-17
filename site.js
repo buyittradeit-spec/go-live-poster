@@ -8,6 +8,22 @@ window.GLP = {
   promo: { url: 'https://buyitprintables.com/', name: 'BuyIt Printables', text: 'AI sticker, card, wall art and coloring page makers, plus printables for creators and their fans.' }
 };
 
+// Inside the BuyItTradeIt Android app, hide the tip jar and Ko-fi button (Google Play payment rules).
+// buyittradeit.com/assets/app-mode.js sets this flag; it carries over because the poster is served
+// from buyittradeit.com/poster/. Normal browsers are not changed.
+(function () {
+  var on = false;
+  try { on = sessionStorage.getItem('bit_appview') === '1'; } catch (e) {}
+  if ((document.referrer || '').indexOf('android-app://com.buyittradeit.app') === 0) on = true;
+  try { if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches) on = true; } catch (e) {}
+  if (!on) return;
+  window.GLP.inApp = true;
+  window.GLP.tipJar = '';
+  var st = document.createElement('style');
+  st.textContent = '.kofi-support,a[href*="ko-fi.com"]{display:none!important}';
+  document.head.appendChild(st);
+})();
+
 (function () {
   function tagged(u, medium) {
     try { var x = new URL(u); x.searchParams.set('utm_source', 'go-live-poster'); x.searchParams.set('utm_medium', medium); return x.toString(); }
@@ -23,7 +39,7 @@ window.GLP = {
     var btns = [];
     if (G.tipJar) btns.push('<a class="tipbtn" href="' + G.tipJar + '" target="_blank" rel="noopener">☕ Tip jar</a>');
     if (G.streamlabsAff) btns.push('<a class="tipbtn alt" href="' + G.streamlabsAff + '" target="_blank" rel="noopener sponsored">Get Streamlabs</a>');
-    if (btns.length) bits.push('<span class="footbtns">' + btns.join('') + '</span><span class="footnote">Tips keep these tools free. Streaming? Streamlabs runs the tip jar and alerts this overlay hooks into.</span>');
+    if (btns.length) bits.push('<span class="footbtns">' + btns.join('') + '</span><span class="footnote">' + (G.tipJar ? 'Tips keep these tools free. ' : '') + 'Streaming? Streamlabs runs the tip jar and alerts this overlay hooks into.</span>');
     if (G.streamlabsAff) bits.push('Some links are affiliate links. I may earn a commission at no cost to you.');
     var html = bits.map(function (b) { return '<p>' + b + '</p>'; }).join('');
     if (G.promo && G.promo.url) html += '<a class="promo" href="' + tagged(G.promo.url, 'footer-ad') + '" target="_blank" rel="noopener"><span class="promo-tag">Also from ' + G.maker + '</span><b>' + G.promo.name + ' →</b><span>' + G.promo.text + '</span></a>';
